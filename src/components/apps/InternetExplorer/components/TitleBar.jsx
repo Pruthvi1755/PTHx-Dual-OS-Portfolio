@@ -1,5 +1,5 @@
 import React from 'react';
-import ie from '../../../assets/ie.png';
+import ie from '../../../../assets/ie.png';
 
 const TitleBar = () => {
   return (

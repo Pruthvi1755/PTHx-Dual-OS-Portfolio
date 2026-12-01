@@ -2,7 +2,7 @@ import UseContext from '../Context';
 import React, { Fragment, useContext, useEffect, useRef, useState} from 'react';
 import Draggable from './system/WindowDraggable';
 import { motion } from 'framer-motion';
-import Resume from '../assets/folder.png';
+import Resume from '../assets/Folder.png';
 import '../css/ResumeFolder.css';
 import { useSounds } from '../hooks/useSounds';
 

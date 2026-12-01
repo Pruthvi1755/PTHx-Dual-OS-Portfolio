@@ -1,5 +1,5 @@
 import msDosIcon from '../../assets/Msdos-icon.svg'
-import Resume from '../../assets/folder.png'
+import Resume from '../../assets/Folder.png'
 import Mail from '../../assets/mail.png'
 import Project from '../../assets/regFolder.png'
 import Winamp from '../../assets/winampIcon.png'
