@@ -1,0 +1,438 @@
+/* ============================================
+   INTERNET EXPLORER WINDOW
+   ============================================ */
+
+.folder_folder-InternetExplorer {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  font-family: 'win95', sans-serif;
+  font-size: 11px;
+  user-select: none;
+  -webkit-user-select: none;
+  min-width: 400px;
+  min-height: 300px;
+  width: 800px;
+  height: 600px;
+}
+
+/* ============================================
+   TITLE BAR (Drag Bar)
+   ============================================ */
+
+.folder_dragbar-InternetExplorer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #000080, #1084d0);
+  color: white;
+  padding: 2px 4px 2px 2px;
+  height: 22px;
+  cursor: move;
+  flex-shrink: 0;
+}
+
+.folder_barname-InternetExplorer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.folder_barname-InternetExplorer img {
+  width: 16px;
+  height: 16px;
+}
+
+.folder_barbtn-InternetExplorer {
+  display: flex;
+  gap: 2px;
+}
+
+.folder_barbtn-InternetExplorer div {
+  width: 16px;
+  height: 14px;
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  font-weight: bold;
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.folder_barbtn-InternetExplorer div:hover {
+  background: #d0d0d0;
+}
+
+.folder_barbtn-InternetExplorer div:active {
+  border-color: #000000 #ffffff #ffffff #000000;
+  background: #a0a0a0;
+}
+
+.folder_barbtn-InternetExplorer .x-InternetExplorer:hover {
+  background: #e00000;
+  color: white;
+}
+
+/* ============================================
+   NAV & ADDRESS AREA (NEW PREMIUM LOOK)
+   ============================================ */
+
+.ie-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  background: #1a1b26;
+}
+
+.iex-tabbar {
+  display: flex;
+  align-items: flex-end;
+  background: #0d1117;
+  padding: 8px 8px 0 8px;
+  gap: 4px;
+  height: 40px;
+  border-bottom: 1px solid #30363d;
+}
+
+.iex-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  color: #8b949e;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  max-width: 180px;
+  min-width: 100px;
+  position: relative;
+}
+
+.iex-tab.active {
+  background: #1f2937;
+  color: #f9fafb;
+  border-color: #30363d;
+  height: 34px;
+  z-index: 2;
+}
+
+/* Glassmorphism for active tab if supported */
+@supports (backdrop-filter: blur(10px)) {
+  .iex-tab.active {
+    background: rgba(31, 41, 55, 0.8);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.iex-tab:hover:not(.active) {
+  background: #21262d;
+  color: #c9d1d9;
+}
+
+.iex-tab-favicon {
+  width: 14px;
+  height: 14px;
+}
+
+.iex-tab-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iex-tab-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  font-size: 10px;
+  opacity: 0;
+  transition: all 0.2s;
+}
+
+.iex-tab:hover .iex-tab-close {
+  opacity: 1;
+}
+
+.iex-tab-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ff4444;
+}
+
+.iex-new-tab {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #8b949e;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+
+.iex-new-tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+/* URL Bar Row */
+.iex-urlbar-row {
+  display: flex;
+  align-items: center;
+  background: #1f2937;
+  padding: 8px 12px;
+  gap: 12px;
+  border-bottom: 1px solid #30363d;
+}
+
+.iex-nav-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.iex-nav-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #c9d1d9;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.iex-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.iex-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.iex-omnibox-container {
+  flex: 1;
+  max-width: 800px;
+}
+
+.iex-omnibox {
+  display: flex;
+  align-items: center;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 20px;
+  padding: 0 12px;
+  height: 32px;
+  gap: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.iex-omnibox:focus-within {
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+}
+
+.iex-omnibox input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #f0f6fc;
+  font-size: 13px;
+  outline: none;
+  width: 100%;
+}
+
+.iex-lock-indicator {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.iex-bookmark-btn {
+  background: transparent;
+  border: none;
+  color: #8b949e;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+}
+
+.iex-bookmark-btn:hover {
+  color: #d29922;
+}
+
+.iex-bar-toggle {
+  background: #161b22;
+  border: 1px solid #30363d;
+  color: #c9d1d9;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.iex-bar-toggle:hover {
+  background: #21262d;
+  border-color: #8b949e;
+}
+
+.iex-bar-toggle.active {
+  background: #238636;
+  border-color: #2ea043;
+  color: white;
+}
+
+/* Bookmarks Bar with proper overflow handling */
+.iex-bookmarks-bar {
+  display: flex;
+  background: #1f2937;
+  border-bottom: 1px solid #30363d;
+  padding: 4px 12px;
+  min-height: 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE 10+ */
+}
+
+.iex-bookmarks-bar::-webkit-scrollbar {
+  display: none;
+  /* Safari and Chrome */
+}
+
+.iex-bookmarks-inner {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.iex-bookmark-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #c9d1d9;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.iex-bookmark-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #30363d;
+  transform: translateY(-1px);
+}
+
+.iex-bookmark-chip img {
+  width: 12px;
+  height: 12px;
+}
+
+/* ============================================
+   CONTENT AREA
+   ============================================ */
+
+.ie-content {
+  flex: 1;
+  position: relative;
+  background: white;
+  overflow: hidden;
+}
+
+.ie-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ============================================
+   STATUS BAR
+   ============================================ */
+
+.ie-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  background: #0d1117;
+  border-top: 1px solid #30363d;
+  color: #8b949e;
+  font-size: 11px;
+}
+
+.ie-status-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ie-status-zone {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ============================================
+   SPINNER
+   ============================================ */
+.iex-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-left-color: #58a6ff;
+  border-radius: 50%;
+  animation: iex-spin 0.8s linear infinite;
+}
+
+@keyframes iex-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Old styles to remove/clean up */
+.folder_barname-InternetExplorer img {
+  width: 16px;
+}
+
+.ie-navbar,
+.ie-addressbar,
+.ie-menubar {
+  display: none;
+}

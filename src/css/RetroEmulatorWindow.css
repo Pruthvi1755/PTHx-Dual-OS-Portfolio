@@ -1,0 +1,666 @@
+.retro-app-window {
+  position: fixed;
+  display: none;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  overflow: hidden;
+  resize: none;
+  min-width: 420px;
+  min-height: 280px;
+}
+
+.retro-dragbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: move;
+  height: 24px;
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: 'win95', sans-serif;
+}
+
+.retro-dragbar-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.retro-dragbar-title img {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.retro-dragbar-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.retro-dragbar-buttons {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.retro-title-button {
+  width: 16px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  font-family: 'win95', sans-serif;
+}
+
+.retro-title-button:active {
+  border-color: #000000 #ffffff #ffffff #000000;
+}
+
+.retro-close-button span {
+  font-size: 12px;
+}
+
+.retro-window-content {
+  width: 100%;
+  height: calc(100% - 24px);
+  background: #c0c0c0;
+  position: relative;
+  color: #000;
+  font-family: 'win95', sans-serif;
+}
+
+.retro-window-content *,
+.retro-window-content *::before,
+.retro-window-content *::after {
+  box-sizing: border-box;
+}
+
+.retro-embed-shell,
+.rom-player-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #c0c0c0;
+}
+
+.retro-embed-frame,
+.rom-player-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #000;
+  border-top: 1px solid #808080;
+}
+
+.retro-emulator-note {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background: #c0c0c0;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.retro-emulator-note::before {
+  content: '!';
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #ffffe1;
+  border: 1px solid #000;
+  font-weight: 700;
+}
+
+.rom-player-bar {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px;
+  background: #c0c0c0;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+  font-family: 'win95', sans-serif;
+}
+
+.rom-player-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #000;
+}
+
+.rom-library-toolbar,
+.rom-library-statusbar,
+.rom-library-listhead {
+  font-family: 'win95', sans-serif;
+}
+
+.emulator-loading-screen,
+.rom-library-state,
+.iframe-error-overlay,
+.retro-performance-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(192, 192, 192, 0.92);
+}
+
+.emulator-loading-card,
+.iframe-error-panel,
+.retro-performance-card,
+.rom-library-dialog {
+  width: min(540px, 100%);
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  padding: 3px;
+}
+
+.emulator-loading-card h2,
+.iframe-error-panel h3,
+.retro-performance-card h3,
+.rom-library-dialog h3 {
+  margin: 0;
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 6px;
+}
+
+.emulator-loading-card .panel-body,
+.iframe-error-panel .panel-body,
+.retro-performance-card .panel-body,
+.rom-library-dialog .panel-body {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #c0c0c0;
+  color: #000;
+}
+
+.win95-panel-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffe1;
+  border: 1px solid #000;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.win95-panel-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.win95-panel-copy p,
+.emulator-loading-card p,
+.iframe-error-panel p,
+.retro-performance-card p,
+.rom-library-dialog p {
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.win95-panel-copy p:last-child,
+.emulator-loading-card p:last-child,
+.iframe-error-panel p:last-child,
+.retro-performance-card p:last-child,
+.rom-library-dialog p:last-child {
+  margin-bottom: 0;
+}
+
+.emulator-loading-bar {
+  width: 100%;
+  padding: 2px;
+  position: relative;
+  overflow: hidden;
+  contain: layout paint;
+  background: #fff;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.emulator-loading-bar-fill {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+}
+
+.emulator-loading-bar-fill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 32%;
+  background: repeating-linear-gradient(90deg,
+      #000080 0,
+      #000080 10px,
+      #1084d0 10px,
+      #1084d0 20px);
+  will-change: transform;
+  animation: win95-loading-progress 1.2s linear infinite;
+}
+
+@keyframes win95-loading-progress {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.iframe-error-actions,
+.retro-performance-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.iframe-error-actions button,
+.retro-performance-row button,
+.rom-player-bar button,
+.rom-library-empty-button {
+  min-width: 84px;
+  height: 24px;
+  padding: 0 10px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  color: #000;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'win95', sans-serif;
+}
+
+.rom-library-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iframe-error-actions button:active,
+.retro-performance-row button:active,
+.rom-player-bar button:active,
+.rom-library-empty-button:active,
+.rom-library-row:active {
+  border-color: #000000 #ffffff #ffffff #000000;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf;
+}
+
+.retro-performance-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.retro-emulator-iframe {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.rom-library-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #c0c0c0;
+}
+
+.rom-library-toolbar {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  background: #c0c0c0;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+  font-size: 11px;
+}
+
+.rom-library-toolbar strong {
+  font-weight: 700;
+}
+
+.rom-library-browser {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 8px;
+  padding: 8px;
+}
+
+.rom-library-sidebar,
+.rom-library-main {
+  min-height: 0;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.rom-library-sidebar {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 11px;
+  color: #111;
+}
+
+.rom-library-sidebar h4,
+.rom-library-sidebar p {
+  margin: 0;
+}
+
+.rom-library-upload-input {
+  display: none;
+}
+
+.rom-library-sidebar h4 {
+  font-size: 11px;
+}
+
+.rom-library-sidebar .system-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 2px 6px;
+  background: #000080;
+  color: #fff;
+  border: 1px solid #000;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.rom-library-notices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rom-library-notices-inline {
+  margin-top: 6px;
+}
+
+.rom-library-notice {
+  margin: 0;
+  padding: 6px 8px;
+  background: #ffffe1;
+  border: 1px solid #808080;
+  color: #111;
+  line-height: 1.35;
+}
+
+.rom-library-notice-error {
+  color: #7a0000;
+  border-color: #7a0000;
+  background: #ffe4e1;
+}
+
+.rom-library-main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.rom-library-listhead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 82px minmax(120px, 0.9fr);
+  gap: 8px;
+  padding: 4px 8px;
+  background: #c0c0c0;
+  border-bottom: 1px solid #808080;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rom-library-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #fff;
+}
+
+.rom-library-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 82px minmax(120px, 0.9fr);
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: none;
+  text-align: left;
+  min-width: 0;
+  cursor: pointer;
+  color: #000;
+  font-family: 'win95', sans-serif;
+}
+
+.rom-library-row:hover,
+.rom-library-row:focus-visible {
+  background: #000080;
+  color: #fff;
+  outline: none;
+}
+
+.rom-library-row:hover .rom-library-file,
+.rom-library-row:hover .rom-library-system,
+.rom-library-row:hover .rom-library-subtitle,
+.rom-library-row:focus-visible .rom-library-file,
+.rom-library-row:focus-visible .rom-library-system,
+.rom-library-row:focus-visible .rom-library-subtitle {
+  color: #fff;
+}
+
+.rom-library-name {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rom-library-art {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  overflow: hidden;
+}
+
+.rom-library-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rom-library-art-fallback {
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+}
+
+.rom-library-titleblock {
+  min-width: 0;
+}
+
+.rom-library-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rom-library-subtitle,
+.rom-library-system,
+.rom-library-file {
+  font-size: 10px;
+  color: #111;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rom-library-statusbar {
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  background: #c0c0c0;
+  border-top: 1px solid #ffffff;
+  font-size: 10px;
+}
+
+.rom-library-state {
+  position: relative;
+  background: #c0c0c0;
+}
+
+.rom-library-empty-button {
+  margin-top: 2px;
+}
+
+@media (max-width: 760px) {
+  .rom-library-browser {
+    grid-template-columns: 1fr;
+  }
+
+  .rom-library-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .rom-library-sidebar {
+    display: none;
+  }
+
+  .rom-library-listhead,
+  .rom-library-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rom-library-system,
+  .rom-library-file,
+  .rom-player-meta {
+    display: none;
+  }
+
+  .rom-player-bar {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+}
+
+.retro-title-maximize {
+  display: inline-block;
+  width: 9px;
+  height: 7px;
+  border: 1px solid #000;
+  border-top-width: 2px;
+  box-sizing: border-box;
+}
+
+.retro-title-restore {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 8px;
+}
+
+.retro-title-restore::before,
+.retro-title-restore::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid #000;
+  background: #c0c0c0;
+}
+
+.retro-title-restore::before {
+  top: 1px;
+  right: 0;
+  width: 7px;
+  height: 5px;
+  border-top-width: 2px;
+}
+
+.retro-title-restore::after {
+  left: 0;
+  bottom: 0;
+  width: 7px;
+  height: 5px;
+  border-top-width: 2px;
+}

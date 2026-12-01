@@ -1,0 +1,443 @@
+.spotify-app .retro-window-content {
+  height: calc(100% - 28px);
+  padding: 0;
+  background: #c0c0c0;
+}
+
+.spotify-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #c0c0c0;
+  color: #000;
+  font-family: inherit;
+}
+
+.spotify-menu-bar,
+.spotify-command-bar,
+.spotify-status-bar,
+.spotify-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  background: #c0c0c0;
+}
+
+.spotify-command-bar {
+  border-bottom: 1px solid #808080;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.spotify-status-bar {
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #808080;
+}
+
+.spotify-toolbar {
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid #fff;
+}
+
+.spotify-button,
+.spotify-view-label,
+.spotify-nav-button,
+.spotify-view-option {
+  min-height: 24px;
+  padding: 2px 10px;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow:
+    inset -1px -1px 0 #808080,
+    inset 1px 1px 0 #dfdfdf;
+  background: #c0c0c0;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+}
+
+.spotify-button:active,
+.spotify-button.is-toggled,
+.spotify-view-label:active,
+.spotify-nav-button:active {
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  box-shadow:
+    inset 1px 1px 0 #808080,
+    inset -1px -1px 0 #dfdfdf;
+}
+
+.spotify-button:focus-visible,
+.spotify-view-label:focus-visible,
+.spotify-nav-button:focus-visible,
+.spotify-view-option:focus-visible,
+.spotify-list-row:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.spotify-button:disabled {
+  color: #6a6a6a;
+  text-shadow: 1px 1px 0 #fff;
+  cursor: default;
+}
+
+.spotify-row-more,
+.spotify-status-toggle,
+.spotify-toolbar-button {
+  min-width: 28px;
+  padding: 2px 6px;
+}
+
+.spotify-command-bar {
+  gap: 6px;
+  align-items: stretch;
+  min-width: 0;
+  position: relative;
+}
+
+.spotify-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.spotify-hero,
+.spotify-list-panel {
+  display: flex;
+  flex-direction: column;
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow:
+    inset -1px -1px 0 #808080,
+    inset 1px 1px 0 #dfdfdf;
+}
+
+.spotify-hero {
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.spotify-art-frame {
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  background: #9c9c9c;
+}
+
+.spotify-art-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spotify-art-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #b5b5b5;
+  color: #333;
+  font-weight: 700;
+}
+
+.spotify-track-heading,
+.spotify-track-subheading,
+.spotify-row-title,
+.spotify-row-subtitle,
+.spotify-row-meta,
+.spotify-status-text {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.spotify-track-heading {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.spotify-track-subheading {
+  text-align: center;
+}
+
+.spotify-shuffle-button {
+  min-width: 150px;
+  padding: 4px 18px;
+  font-weight: 700;
+}
+
+.spotify-row-thumb {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border: 1px solid #808080;
+  flex-shrink: 0;
+}
+
+.spotify-user-group {
+  width: 100%;
+  margin: 0;
+  padding: 12px 10px 10px;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.spotify-user-group legend {
+  padding: 0 5px;
+  font-weight: 700;
+}
+
+.spotify-user-meta {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.spotify-list-panel {
+  flex: 1;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.spotify-view-nav {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+
+.spotify-nav-button {
+  min-width: 28px;
+  padding: 0 8px;
+  font-weight: 700;
+}
+
+.spotify-view-picker {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.spotify-view-label {
+  width: 100%;
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #dfdfdf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.spotify-view-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  max-height: 240px;
+  overflow: auto;
+  padding: 2px;
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow:
+    inset -1px -1px 0 #808080,
+    inset 1px 1px 0 #dfdfdf;
+}
+
+.spotify-view-option {
+  width: 100%;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: 0;
+  box-shadow: none;
+  padding: 4px 8px;
+  background: #c0c0c0;
+  text-align: left;
+}
+
+.spotify-view-option.is-active,
+.spotify-view-option:hover {
+  background: #000080;
+  color: #fff;
+}
+
+.spotify-list-header {
+  padding: 6px 8px;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #808080;
+  font-weight: 700;
+  background: #c0c0c0;
+}
+
+.spotify-list-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  background: #fff;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.spotify-list-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #d0d0d0;
+  background: #fff;
+  cursor: pointer;
+}
+
+.spotify-list-row:hover {
+  background: #f3f3f3;
+}
+
+.spotify-list-row.is-selected {
+  background: #000080;
+  color: #fff;
+}
+
+.spotify-list-row.is-selected .spotify-row-more {
+  color: #fff;
+}
+
+.spotify-row-main {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.spotify-row-rank {
+  min-width: 34px;
+  font-weight: 700;
+}
+
+.spotify-row-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.spotify-row-title {
+  font-weight: 700;
+}
+
+.spotify-row-subtitle,
+.spotify-row-meta {
+  font-size: 12px;
+}
+
+.spotify-row-more {
+  align-self: center;
+}
+
+.spotify-empty-state {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.spotify-empty-action {
+  margin-top: 2px;
+}
+
+.spotify-status-display {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 6px;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  background: #c0c0c0;
+}
+
+.spotify-status-caret {
+  font-size: 11px;
+}
+
+.spotify-status-text {
+  flex: 1;
+}
+
+.spotify-status-separator {
+  width: 1px;
+  height: 18px;
+  background: #808080;
+  box-shadow: 1px 0 0 #fff;
+}
+
+.spotify-toolbar-button {
+  min-width: 44px;
+  width: 46px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+
+@media (max-width: 700px) {
+  .spotify-body {
+    padding: 8px;
+  }
+
+  .spotify-art-frame {
+    width: 150px;
+    height: 150px;
+  }
+
+  .spotify-command-bar {
+    gap: 4px;
+  }
+}

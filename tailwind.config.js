@@ -1,6 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: 'class',
+  important: '.macos-os-root',
+  corePlugins: {
+    preflight: false,
+  },
+  content: ['./src/macos/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       fontFamily: {
@@ -18,7 +23,7 @@ export default {
           text: '#f5f5f7',
           muted: 'rgba(235,235,245,0.6)',
           sidebar: 'rgba(30,30,32,0.9)',
-        }
+        },
       },
       backdropBlur: {
         mac: '20px',
@@ -27,12 +32,12 @@ export default {
         bounce_dock: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-12px)' },
-        }
+        },
       },
       animation: {
         bounce_dock: 'bounce_dock 0.5s ease-in-out 3',
-      }
-    }
+      },
+    },
   },
   plugins: [],
-}
+};

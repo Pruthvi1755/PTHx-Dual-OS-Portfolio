@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commander Keen 4</title>
+    <link rel="stylesheet" href="./win95-ui.css" />
+    <link rel="stylesheet" href="./jsdos/js-dos.css" />
+  </head>
+  <body class="win95-screen">
+    <div id="keen"></div>
+    <div class="win95-overlay" id="overlay"></div>
+
+    <script>
+      const RETRO_APP_SOURCE = "retro-app";
+      const overlay = document.getElementById("overlay");
+      const container = document.getElementById("keen");
+      const params = new URLSearchParams(window.location.search);
+      const appInstance = params.get("retroAppInstance") || "";
+      const runtimeTitle = "Commander Keen 4";
+      let readySent = false;
+
+      const marker = "/emulators/";
+      const markerIndex = window.location.pathname.toLowerCase().lastIndexOf(marker);
+      const basePrefix = markerIndex === -1 ? "/" : window.location.pathname.slice(0, markerIndex + 1) || "/";
+      const localBundlePath = `${basePrefix}roms/dos/commanderkeen4/keen4.jsdos`;
+      const bundlePath = params.get("bundle") || localBundlePath;
+      const localRuntimeUrl = `${basePrefix}emulators/jsdos/js-dos.js`;
+      const remoteRuntimeUrl = "https://v8.js-dos.com/latest/js-dos.js";
+      const runtimeAssetPrefix = `${basePrefix}emulators/jsdos/emulators/`;
+      let bootObserver = null;
+      let bootTimeout = null;
+
+      function postToParent(type, detail = {}) {
+        try {
+          window.parent?.postMessage(
+            {
+              source: RETRO_APP_SOURCE,
+              type,
+              appInstance,
+              title: runtimeTitle,
+              ...detail,
+            },
+            "*",
+          );
+        } catch {
+          // Ignore cross-origin messaging errors.
+        }
+      }
+
+      function markReady() {
+        if (readySent) return;
+        readySent = true;
+        if (bootObserver) {
+          bootObserver.disconnect();
+          bootObserver = null;
+        }
+        if (bootTimeout) {
+          window.clearTimeout(bootTimeout);
+          bootTimeout = null;
+        }
+        overlay.classList.add("hidden");
+        postToParent("retro-app:ready");
+      }
+
+      function stopBootWatch() {
+        if (bootObserver) {
+          bootObserver.disconnect();
+          bootObserver = null;
+        }
+        if (bootTimeout) {
+          window.clearTimeout(bootTimeout);
+          bootTimeout = null;
+        }
+      }
+
+      function renderDialog({ heading, message, error = "", status = "", actions = "", icon = "i" }) {
+        overlay.classList.remove("hidden");
+        overlay.innerHTML = `
+          <div class="win95-dialog">
+            <div class="win95-titlebar">
+              <span class="win95-titlebar-text">${runtimeTitle}</span>
+            </div>
+            <div class="win95-body">
+              <div class="win95-row">
+                <div class="win95-icon ${error ? "warning" : ""}">${icon}</div>
+                <div class="win95-copy">
+                  <h1>${heading}</h1>
+                  <p>${message}</p>
+                  ${error ? `<p class="win95-error">${error}</p>` : ""}
+                </div>
+              </div>
+              <div class="win95-progress"><div class="win95-progress-bar is-indeterminate"></div></div>
+              ${status ? `<div class="win95-status">${status}</div>` : ""}
+              ${actions ? `<div class="win95-button-row">${actions}</div>` : ""}
+            </div>
+          </div>
+        `;
+
+        overlay.querySelector("#reload-btn")?.addEventListener("click", () => window.location.reload());
+        overlay.querySelector("#retry-btn")?.addEventListener("click", () => window.location.reload());
+      }
+
+      function renderFailure(message, detail, actions = "") {
+        stopBootWatch();
+        postToParent("retro-app:error", {
+          message,
+          error: detail || "Unknown Commander Keen 4 startup failure.",
+        });
+        renderDialog({
+          heading: "Commander Keen 4 could not start",
+          message,
+          error: detail || "Unknown Commander Keen 4 startup failure.",
+          icon: "!",
+          status: bundlePath,
+          actions:
+            actions ||
+            '<button class="win95-button" id="retry-btn">Retry</button>',
+        });
+      }
+
+      async function assetExists(url) {
+        try {
+          const response = await fetch(url, {
+            method: "GET",
+            cache: "no-store",
+            headers: { Range: "bytes=0-0" },
+          });
+
+          if (!(response.ok || response.status === 206)) {
+            return false;
+          }
+
+          const contentType = (response.headers.get("content-type") || "").toLowerCase();
+          return !contentType.includes("text/html");
+        } catch {
+          return false;
+        }
+      }
+
+      function loadRuntime(runtimeUrl) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = runtimeUrl;
+          script.async = true;
+          script.onload = () => {
+            if (!window.Dos) {
+              reject(new Error("Legacy js-dos runtime did not expose window.Dos."));
+              return;
+            }
+            resolve();
+          };
+          script.onerror = () => reject(new Error("Failed to load bundled js-dos runtime."));
+          document.head.appendChild(script);
+        });
+      }
+
+      function installEmbeddedKeyboardGuard() {
+        if (window.top === window || !navigator.keyboard) return;
+
+        try {
+          navigator.keyboard.lock = async () => undefined;
+        } catch {
+          // Ignore read-only browser implementations.
+        }
+
+        try {
+          navigator.keyboard.unlock = () => undefined;
+        } catch {
+          // Ignore read-only browser implementations.
+        }
+      }
+
+      function getRuntimeText() {
+        return (container.innerText || container.textContent || "").replace(/\s+/g, " ").trim();
+      }
+
+      function readRuntimeFailure() {
+        const runtimeText = getRuntimeText();
+        if (!runtimeText) return "";
+
+        const knownFailure =
+          /(could not start|unexpected error|did not initialize|failed to load|failed to start|runtime rejected|unable to start|cannot start|archive error|exception)/i;
+
+        return knownFailure.test(runtimeText) ? runtimeText : "";
+      }
+
+      function installBootWatch() {
+        const evaluateBootState = () => {
+          if (readySent) return true;
+
+          const canvas = container.querySelector("canvas");
+          if (canvas) {
+            markReady();
+            return true;
+          }
+
+          const failureText = readRuntimeFailure();
+          if (failureText) {
+            renderFailure(
+              "The bundled DOS runtime reported a launch error.",
+              failureText,
+            );
+            return true;
+          }
+
+          return false;
+        };
+
+        if (evaluateBootState()) return;
+
+        bootObserver = new MutationObserver(() => {
+          evaluateBootState();
+        });
+        bootObserver.observe(container, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          characterData: true,
+        });
+
+        bootTimeout = window.setTimeout(() => {
+          evaluateBootState();
+        }, 30000);
+      }
+
+      async function tryBootWithRuntime(runtimeUrl, { useLocalAssets }) {
+        await loadRuntime(runtimeUrl);
+        installBootWatch();
+        container.focus?.();
+
+        return new Promise((resolve, reject) => {
+          let settled = false;
+          const cleanupAttemptGuards = () => {
+            window.clearTimeout(runtimeFailureTimer);
+            window.removeEventListener("error", onRuntimeError);
+            window.removeEventListener("unhandledrejection", onRuntimeRejection);
+          };
+          const failAttempt = (message) => {
+            if (settled || readySent) return;
+            settled = true;
+            cleanupAttemptGuards();
+            reject(new Error(message));
+          };
+          const onRuntimeError = (event) => {
+            failAttempt(event?.message || event?.error?.message || `Runtime error while using ${runtimeUrl}.`);
+          };
+          const onRuntimeRejection = (event) => {
+            const reason = event?.reason;
+            failAttempt(typeof reason === "string" ? reason : reason?.message || reason?.stack || `Runtime rejection while using ${runtimeUrl}.`);
+          };
+          const runtimeFailureTimer = window.setTimeout(() => {
+            failAttempt(`Runtime bootstrap timed out while using ${runtimeUrl}.`);
+          }, 45000);
+
+          window.addEventListener("error", onRuntimeError);
+          window.addEventListener("unhandledrejection", onRuntimeRejection);
+
+          window.dosController = window.Dos(container, {
+            url: bundlePath,
+            pathPrefix: useLocalAssets ? runtimeAssetPrefix : undefined,
+            autoStart: true,
+            kiosk: true,
+            noCloud: true,
+            noNetworking: true,
+            mouseCapture: false,
+            softFullscreen: false,
+            theme: "light",
+            lang: "en",
+            onEvent: (event, commandInterface) => {
+              if (event === "ci-ready") {
+                if (settled) return;
+                settled = true;
+                cleanupAttemptGuards();
+                window.dosController = commandInterface || window.dosController;
+                markReady();
+                resolve(commandInterface || true);
+              }
+            },
+          });
+        });
+      }
+
+      async function boot() {
+        postToParent("retro-app:title", { title: runtimeTitle });
+        postToParent("retro-app:loading", { message: "Preparing Commander Keen 4" });
+
+        renderDialog({
+          heading: "Loading bundled DOS package",
+          message: "Starting Commander Keen 4 from the bundled local DOS package.",
+          status: bundlePath,
+        });
+
+        const bundleExists = await assetExists(bundlePath);
+        if (!bundleExists) {
+          renderDialog({
+            heading: "Bundled game not found",
+            message: "The local Commander Keen 4 DOS package is unavailable right now.",
+            error: "The launcher could not reach the bundled Keen 4 archive.",
+            status: bundlePath,
+            icon: "!",
+            actions: '<button class="win95-button" id="reload-btn">Reload</button>',
+          });
+          postToParent("retro-app:error", {
+            message: "Commander Keen 4 bundle not found.",
+            error: bundlePath,
+          });
+          return;
+        }
+
+        installEmbeddedKeyboardGuard();
+
+        try {
+          await tryBootWithRuntime(localRuntimeUrl, { useLocalAssets: true });
+        } catch (error) {
+          try {
+            await tryBootWithRuntime(remoteRuntimeUrl, { useLocalAssets: false });
+          } catch (fallbackError) {
+            renderFailure(
+              "The bundled DOS runtime did not initialize correctly.",
+              [
+                error?.message || "Unknown primary js-dos initialization error.",
+                fallbackError?.message || "Unknown fallback js-dos initialization error.",
+              ].join(" "),
+              '<button class="win95-button" id="retry-btn">Retry</button>',
+            );
+          }
+        }
+      }
+
+      boot();
+    </script>
+  </body>
+</html>

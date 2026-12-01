@@ -1,0 +1,7 @@
+name = "portfolio-rom-proxy"
+main = "src/index.js"
+compatibility_date = "2026-03-06"
+
+[[r2_buckets]]
+binding = "ROM_BUCKET"
+bucket_name = "portfolio-roms"

@@ -1,0 +1,557 @@
+/* Pure semantic CSS for PruthviOS system screens (Login, Boot Manager, Startup, Shutdown).
+   Zero dependency on Tailwind or Win95 global selectors. */
+
+.pruthvios-screen,
+.pruthvios-screen *,
+.pruthvios-screen *::before,
+.pruthvios-screen *::after {
+  box-sizing: border-box;
+}
+
+.pruthvios-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-family: "MS Sans Serif", "Segoe UI", Tahoma, sans-serif;
+  user-select: none;
+  z-index: 999999;
+}
+
+/* ---------------- Login Screen ---------------- */
+.pruthvios-login-bg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 20px 14px;
+  background-color: #0b5d5e;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.08), transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.06) 0px,
+      rgba(0, 0, 0, 0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.pruthvios-login-dialog {
+  width: 100%;
+  max-width: 540px;
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: 2px 2px 0 #000000, 0 18px 42px rgba(0, 0, 0, 0.45);
+  color: #111111;
+}
+
+.pruthvios-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+.pruthvios-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pruthvios-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #111111;
+  background: #c0c0c0;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  cursor: pointer;
+}
+
+.pruthvios-sound-btn:active {
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.pruthvios-dialog-body {
+  padding: 16px 18px 14px;
+}
+
+.pruthvios-brand-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #808080;
+  box-shadow: 0 1px 0 #ffffff;
+}
+
+.pruthvios-brand-emblem {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #002b55;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.pruthvios-brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #000080;
+}
+
+.pruthvios-brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #2c2c2c;
+}
+
+.pruthvios-form-grid {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.pruthvios-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.pruthvios-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pruthvios-input {
+  width: 100%;
+  padding: 5px 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #000000;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0 #000000;
+  box-sizing: border-box;
+}
+
+.pruthvios-input:focus {
+  outline: none;
+}
+
+.pruthvios-helper {
+  font-size: 11px;
+  color: #4a4a4a;
+}
+
+.pruthvios-os-fieldset {
+  padding: 10px 12px 12px;
+  margin-bottom: 14px;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  background: #d4d0c8;
+}
+
+.pruthvios-os-legend {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #111111;
+}
+
+.pruthvios-os-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pruthvios-os-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  text-align: left;
+  background: #c0c0c0;
+  color: #111111;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.pruthvios-os-card:hover {
+  background: #cacaca;
+}
+
+.pruthvios-os-card.is-selected {
+  background: #000080;
+  color: #ffffff;
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  outline: 1px dotted #ffffff;
+  outline-offset: -4px;
+}
+
+.pruthvios-os-logo {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.pruthvios-os-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.pruthvios-os-desc {
+  font-size: 11px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.pruthvios-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pruthvios-primary-btn {
+  min-width: 112px;
+  padding: 6px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #000000;
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow: inset -1px -1px 0 #808080, 0 0 0 1px #000000;
+  cursor: pointer;
+}
+
+.pruthvios-primary-btn:hover {
+  background: #cacaca;
+}
+
+.pruthvios-primary-btn:active {
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+/* Recruiter Quick Access strip */
+.pruthvios-quick-access {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #808080;
+  box-shadow: 0 1px 0 #ffffff inset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pruthvios-quick-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #3a3a3a;
+}
+
+.pruthvios-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pruthvios-quick-btn {
+  padding: 3px 8px;
+  font-size: 11px;
+  color: #111111;
+  background: #c8c8c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #555555;
+  border-bottom: 1px solid #555555;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.pruthvios-quick-btn:hover {
+  background: #d8d8d8;
+}
+
+/* ---------------- Dual-Boot Manager ---------------- */
+.pruthvios-bootmgr {
+  background: #050507;
+  color: #e5e5e5;
+  font-family: "Consolas", "Courier New", monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pruthvios-bootmgr-box {
+  width: 100%;
+  max-width: 600px;
+  border: 2px solid #555555;
+  background: #0a0a0d;
+  padding: 22px 24px;
+  box-shadow: 0 0 0 4px #000000;
+}
+
+.pruthvios-bootmgr-header {
+  text-align: center;
+  background: #b8b8b8;
+  color: #050507;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.pruthvios-bootmgr-sub {
+  font-size: 13px;
+  color: #c8c8c8;
+  margin-bottom: 14px;
+}
+
+.pruthvios-bootmgr-list {
+  border: 1px solid #444444;
+  padding: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pruthvios-bootmgr-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  background: transparent;
+  color: #d4d4d4;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.pruthvios-bootmgr-option.is-active {
+  background: #e2e2e2;
+  color: #000000;
+  font-weight: 700;
+}
+
+.pruthvios-bootmgr-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.pruthvios-bootmgr-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pruthvios-bootmgr-btn {
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  background: #222228;
+  color: #f3f4f6;
+  border: 1px solid #6b7280;
+  cursor: pointer;
+}
+
+.pruthvios-bootmgr-btn.primary {
+  background: #e5e5e5;
+  color: #050507;
+  font-weight: 700;
+}
+
+/* ---------------- Boot Sequence ---------------- */
+.pruthvios-boot-win95 {
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.pruthvios-win95-splash {
+  width: 100%;
+  max-width: 480px;
+  background: linear-gradient(180deg, #87c5e8 0%, #c6e6f7 55%, #8ec7e8 100%);
+  border: 3px solid #2b2b2b;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.8);
+  padding: 28px 24px 18px;
+  color: #111111;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pruthvios-win95-progress-track {
+  width: 100%;
+  height: 14px;
+  margin-top: 22px;
+  background: #0b1635;
+  border: 1px solid #000000;
+  overflow: hidden;
+  position: relative;
+}
+
+.pruthvios-win95-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1b59c8, #60a5fa, #1b59c8);
+  transition: width 120ms linear;
+}
+
+.pruthvios-boot-macos {
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.pruthvios-apple-progress-track {
+  width: 190px;
+  height: 6px;
+  margin-top: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.pruthvios-apple-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: width 80ms linear;
+}
+
+.pruthvios-skip-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-family: "Consolas", monospace;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+}
+
+.pruthvios-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------------- Shutdown & Powered Off ---------------- */
+.pruthvios-shutdown-overlay {
+  background: #000000;
+  color: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.pruthvios-power-btn {
+  margin-top: 22px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #18181b;
+  border: 1px solid #52525b;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pruthvios-power-btn:hover {
+  background: #27272a;
+  border-color: #a1a1aa;
+}
+
+@media (max-width: 540px) {
+  .pruthvios-os-grid {
+    grid-template-columns: 1fr;
+  }
+  .pruthvios-form-grid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .pruthvios-dialog-body {
+    padding: 14px;
+  }
+}

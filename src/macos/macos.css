@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Strictly scoped preflight + base styles so macOS never leaks into Windows 95 */
+.macos-os-root,
+.macos-os-root *,
+.macos-os-root *::before,
+.macos-os-root *::after {
+  box-sizing: border-box;
+  border: 0 solid rgba(255, 255, 255, 0.1);
+}
+
+.macos-os-root h1,
+.macos-os-root h2,
+.macos-os-root h3,
+.macos-os-root h4,
+.macos-os-root p,
+.macos-os-root ul,
+.macos-os-root ol {
+  margin: 0;
+  padding: 0;
+}
+
+.macos-os-root ul,
+.macos-os-root ol {
+  list-style: none;
+}
+
+.macos-os-root button,
+.macos-os-root input,
+.macos-os-root textarea,
+.macos-os-root select {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+}
+
+.macos-os-root button {
+  cursor: pointer;
+  padding: 0;
+}
+
+.macos-os-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+html[data-os="macos"],
+html[data-os="macos"] body,
+html[data-os="macos"] #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  background: #09090b;
+  margin: 0;
+}
+
+html[data-os="macos"] body {
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  transition: background-color 300ms ease, color 300ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-os="macos"][data-theme="light"] body {
+  background: #eef7ff;
+  color: #111827;
+}
+
+.macos-os-root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.macos-os-root img,
+.macos-os-root canvas,
+.macos-os-root video {
+  image-rendering: auto;
+  display: block;
+}
+
+.macos-os-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.macos-os-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.macos-os-root ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+html[data-os="macos"][data-theme="light"] .macos-os-root ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.macos-os-root .glass {
+  background: rgba(40, 40, 42, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.macos-os-root .glass-light {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.macos-os-root .window-shadow {
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.macos-os-root .bg-white\/4 {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.macos-os-root .bg-white\/7 {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.macos-os-root .bg-white\/8 {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.macos-os-root .hover\:bg-white\/7:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.macos-os-root .hover\:bg-white\/8:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.macos-os-root .border-white\/6 {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.macos-os-root .finder-sidebar {
+  background: rgba(25, 25, 27, 0.95);
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.macos-os-root .spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+.macos-os-root .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.macos-os-root .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

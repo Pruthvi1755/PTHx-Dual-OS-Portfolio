@@ -1,0 +1,756 @@
+[
+    {
+        "name": "About",
+        "pic": "About",
+        "folderId": "Desktop",
+        "size": 4,
+        "type": ".exe",
+        "x": 20,
+        "y": 20
+    },
+    {
+        "name": "MyComputer",
+        "pic": "MyComputer",
+        "folderId": "Desktop",
+        "size": 4,
+        "type": "Drive",
+        "x": 120,
+        "y": 20
+    },
+    {
+        "name": "Resume",
+        "pic": "Resume",
+        "folderId": "Desktop",
+        "size": 30,
+        "type": "folder",
+        "x": 220,
+        "y": 20
+    },
+    {
+        "name": "Project",
+        "pic": "Project",
+        "folderId": "Desktop",
+        "size": 2000,
+        "type": "folder",
+        "x": 20,
+        "y": 120
+    },
+    {
+        "name": "NotePad",
+        "pic": "NotePad",
+        "folderId": "Desktop",
+        "size": 24,
+        "type": ".exe",
+        "x": 120,
+        "y": 120,
+        "category": "Productivity",
+        "description": "Open Notepad guestbook and leave a persistent message for Pruthvi."
+    },
+    {
+        "name": "System Properties",
+        "pic": "System Properties",
+        "folderId": "Desktop",
+        "size": 16,
+        "type": ".exe",
+        "x": 220,
+        "y": 120,
+        "category": "Utilities",
+        "description": "View Windows 95 System Properties, device stack, hardware profiles, and performance."
+    },
+    {
+        "name": "Terminal",
+        "pic": "Terminal",
+        "folderId": "Desktop",
+        "size": 5000,
+        "type": ".exe",
+        "x": 320,
+        "y": 20,
+        "category": "Utilities",
+        "description": "Open the CRT MS-DOS Terminal with full portfolio info and OS guide."
+    },
+    {
+        "name": "Github",
+        "pic": "Github",
+        "folderId": "Desktop",
+        "size": 18,
+        "type": ".exe",
+        "x": 320,
+        "y": 120,
+        "category": "Social",
+        "description": "Preview Pruthvi's GitHub profile (github.com/Pruthvi1755) in the portfolio browser."
+    },
+    {
+        "name": "LinkedIn",
+        "pic": "LinkedIn",
+        "folderId": "Desktop",
+        "size": 18,
+        "type": ".exe",
+        "x": 420,
+        "y": 120,
+        "category": "Social",
+        "description": "Preview Pruthvi's LinkedIn profile in the portfolio browser."
+    },
+    {
+        "name": "Instagram",
+        "pic": "Instagram",
+        "folderId": "Desktop",
+        "size": 18,
+        "type": ".exe",
+        "x": 520,
+        "y": 120,
+        "category": "Social",
+        "description": "Preview Pruthvi's Instagram (@pruthvibe_) in the portfolio browser."
+    },
+    {
+        "name": "Mail",
+        "pic": "Mail",
+        "folderId": "Desktop",
+        "size": 12,
+        "type": ".exe",
+        "x": 320,
+        "y": 20,
+        "category": "Productivity",
+        "description": "Open the retro email client and portfolio contact workflow."
+    },
+    {
+        "name": "MineSweeper",
+        "pic": "MineSweeper",
+        "folderId": "Desktop",
+        "size": 250,
+        "type": ".exe",
+        "x": 420,
+        "y": 20,
+        "category": "Games",
+        "description": "Classic Windows MineSweeper with the original look and feel."
+    },
+    {
+        "name": "Apple macOS",
+        "pic": "Apple macOS",
+        "folderId": "Desktop",
+        "size": 64,
+        "type": ".exe",
+        "x": 520,
+        "y": 20,
+        "category": "System",
+        "description": "Restart into Pruthvi's Apple macOS developer portfolio."
+    },
+    {
+        "name": "MSN",
+        "pic": "MSN",
+        "folderId": "Desktop",
+        "size": 1500,
+        "type": ".exe",
+        "x": 20,
+        "y": 220,
+        "category": "Productivity",
+        "description": "Launch the MSN-inspired chat client experience."
+    },
+    {
+        "name": "Winamp",
+        "pic": "Winamp",
+        "folderId": "Utility",
+        "desktopShortcut": true,
+        "size": 4300,
+        "type": ".exe",
+        "x": 120,
+        "y": 220,
+        "category": "Utilities",
+        "description": "Play music through the Winamp-style desktop player."
+    },
+    {
+        "name": "Spotify",
+        "pic": "Spotify",
+        "folderId": "Utility",
+        "desktopShortcut": true,
+        "size": 3200,
+        "type": ".exe",
+        "x": 420,
+        "y": 220,
+        "category": "Media",
+        "description": "Browse Last.fm listening stats in the Spotify-inspired Win95 player."
+    },
+    {
+        "name": "Hard Disk (C:)",
+        "pic": "Hard Disk (C:)",
+        "folderId": "MyComputer",
+        "size": 4000,
+        "type": "Drive",
+        "x": 20,
+        "y": 20
+    },
+    {
+        "name": "Hard Disk (D:)",
+        "pic": "Hard Disk (D:)",
+        "folderId": "MyComputer",
+        "size": 1000,
+        "type": "Drive",
+        "x": 120,
+        "y": 20
+    },
+    {
+        "name": "CD-ROM",
+        "pic": "CD-ROM",
+        "folderId": "MyComputer",
+        "size": 500,
+        "type": "Drive",
+        "x": 220,
+        "y": 20
+    },
+    {
+        "name": "Picture",
+        "pic": "Picture",
+        "folderId": "DiskC",
+        "size": 1000,
+        "type": "folder",
+        "x": 20,
+        "y": 120
+    },
+    {
+        "name": "Bitcoin",
+        "pic": "Bitcoin",
+        "folderId": "Utility",
+        "size": 500,
+        "type": ".exe",
+        "x": 220,
+        "y": 120,
+        "category": "Utilities",
+        "description": "View the built-in Bitcoin price tracker and chart widget."
+    },
+    {
+        "name": "001",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 20,
+        "y": 20
+    },
+    {
+        "name": "002",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 120,
+        "y": 20
+    },
+    {
+        "name": "003",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 220,
+        "y": 20
+    },
+    {
+        "name": "004",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 20,
+        "y": 120
+    },
+    {
+        "name": "005",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 120,
+        "y": 120
+    },
+    {
+        "name": "006",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 220,
+        "y": 120
+    },
+    {
+        "name": "007",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 20,
+        "y": 220
+    },
+    {
+        "name": "008",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 120,
+        "y": 220
+    },
+    {
+        "name": "009",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 220,
+        "y": 220
+    },
+    {
+        "name": "010",
+        "pic": "Jpeg",
+        "folderId": "RecycleBin",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 20,
+        "y": 20
+    },
+    {
+        "name": "011",
+        "pic": "Jpeg",
+        "folderId": "Picture",
+        "size": 50,
+        "type": ".jpeg",
+        "x": 120,
+        "y": 20
+    },
+    {
+        "name": "Portfolio",
+        "pic": "Project",
+        "folderId": "Desktop",
+        "size": 24,
+        "type": "folder",
+        "x": 220,
+        "y": 220,
+        "category": "Portfolio",
+        "description": "Open the Portfolio folder containing Pruthvi's interactive web portfolio."
+    },
+    {
+        "name": "Portfolio.html",
+        "pic": "Internet Explorer",
+        "folderId": "Portfolio",
+        "size": 24,
+        "type": ".exe",
+        "x": 20,
+        "y": 20,
+        "category": "Portfolio",
+        "description": "Open Pruthvi's updated Developer Portfolio in Internet Explorer."
+    },
+    {
+        "name": "ResumeFile",
+        "pic": "ResumeFile",
+        "folderId": "Resume",
+        "size": 95,
+        "type": ".exe",
+        "x": 20,
+        "y": 120
+    },
+    {
+        "name": "Github",
+        "pic": "Github",
+        "folderId": "Resume",
+        "size": 15,
+        "type": ".exe",
+        "x": 120,
+        "y": 120
+    },
+    {
+        "name": "LeetCode",
+        "pic": "LeetCode",
+        "folderId": "Resume",
+        "size": 12,
+        "type": ".exe",
+        "x": 220,
+        "y": 120
+    },
+    {
+        "name": "Centio.ai",
+        "pic": "Centio.ai",
+        "folderId": "Project",
+        "size": 180,
+        "type": ".exe",
+        "x": 20,
+        "y": 20
+    },
+    {
+        "name": "MealLoop",
+        "pic": "MealLoop",
+        "folderId": "Project",
+        "size": 165,
+        "type": ".exe",
+        "x": 120,
+        "y": 20
+    },
+    {
+        "name": "SP Roadmap",
+        "pic": "SP Roadmap",
+        "folderId": "Project",
+        "size": 195,
+        "type": ".exe",
+        "x": 220,
+        "y": 20
+    },
+    {
+        "name": "DataMind AI",
+        "pic": "DataMind AI",
+        "folderId": "Project",
+        "size": 210,
+        "type": ".exe",
+        "x": 20,
+        "y": 120
+    },
+    {
+        "name": "PhishGuard",
+        "pic": "PhishGuard",
+        "folderId": "Project",
+        "size": 140,
+        "type": ".exe",
+        "x": 120,
+        "y": 120
+    },
+    {
+        "name": "Supply Chain",
+        "pic": "Supply Chain",
+        "folderId": "Project",
+        "size": 240,
+        "type": ".exe",
+        "x": 220,
+        "y": 120
+    },
+    {
+        "name": "Customer Trends",
+        "pic": "Customer Trends",
+        "folderId": "Project",
+        "size": 175,
+        "type": ".exe",
+        "x": 20,
+        "y": 220
+    },
+    {
+        "name": "Project Mgmt",
+        "pic": "Project Mgmt",
+        "folderId": "Project",
+        "size": 160,
+        "type": ".exe",
+        "x": 120,
+        "y": 220
+    },
+    {
+        "name": "Cat",
+        "pic": "Cat",
+        "folderId": "Desktop",
+        "size": 5000,
+        "type": ".exe",
+        "x": 20,
+        "y": 320,
+        "category": "Utilities",
+        "description": "Open the desktop cat companion and animation window."
+    },
+    {
+        "name": "RecycleBin",
+        "pic": "RecycleBin",
+        "folderId": "Desktop",
+        "size": 250,
+        "type": "ReCycleBin",
+        "x": 120,
+        "y": 320
+    },
+    {
+        "name": "ResetStorage",
+        "pic": "ResetStorage",
+        "folderId": "Utility",
+        "size": 20,
+        "type": ".exe",
+        "x": 220,
+        "y": 320,
+        "category": "Utilities",
+        "description": "Clear saved local data and restore the portfolio state."
+    },
+    {
+        "name": "Paint",
+        "pic": "Paint",
+        "folderId": "Utility",
+        "desktopShortcut": true,
+        "size": 200,
+        "type": ".exe",
+        "x": 320,
+        "y": 220,
+        "category": "Utilities",
+        "description": "Draw in the classic Paint-style editor."
+    },
+    {
+        "name": "Utility",
+        "pic": "Utility",
+        "folderId": "DiskD",
+        "size": 2500,
+        "type": "folder",
+        "x": 20,
+        "y": 20
+    },
+    {
+        "name": "Patch",
+        "pic": "Patch",
+        "folderId": "Utility",
+        "size": 500,
+        "type": ".exe",
+        "x": 120,
+        "y": 20,
+        "category": "Utilities",
+        "description": "Open the patch notes and update log window."
+    },
+    {
+        "name": "TaskManager",
+        "pic": "TaskManager",
+        "folderId": "Utility",
+        "size": 3500,
+        "type": ".exe",
+        "x": 220,
+        "y": 20,
+        "category": "Utilities",
+        "description": "Inspect running windows and desktop state."
+    },
+    {
+        "name": "Store",
+        "pic": "Store",
+        "folderId": "Desktop",
+        "size": 5500,
+        "type": ".exe",
+        "x": 220,
+        "y": 320,
+        "category": "Utilities",
+        "description": "Browse and install desktop apps from the portfolio catalog."
+    },
+    {
+        "name": "DOOM",
+        "pic": "DOOM",
+        "folderId": "Desktop",
+        "size": 15000,
+        "type": ".exe",
+        "x": 320,
+        "y": 320,
+        "category": "Games",
+        "description": "Launch DOOM in a retro DOS-style game window."
+    },
+    {
+        "name": "Internet Explorer",
+        "pic": "Internet-Explorer",
+        "folderId": "Desktop",
+        "size": 8000,
+        "type": ".exe",
+        "x": 20,
+        "y": 420,
+        "category": "Productivity",
+        "description": "Browse the portfolio web shell inside Internet Explorer."
+    },
+    {
+        "name": "VS Code",
+        "pic": "VS Code",
+        "folderId": "Desktop",
+        "size": 15000,
+        "type": ".exe",
+        "x": 220,
+        "y": 420,
+        "category": "Productivity",
+        "description": "Open the VS Code themed editor window."
+    },
+    {
+        "name": "Windows 95",
+        "pic": "Windows 95",
+        "folderId": "Desktop",
+        "size": 220000,
+        "type": ".exe",
+        "x": 320,
+        "y": 420,
+        "category": "Utilities",
+        "description": "Boot a Windows 95 environment inside the desktop shell."
+    },
+    {
+        "name": "Nintendo 64",
+        "pic": "Nintendo 64",
+        "folderId": "Desktop",
+        "size": 128000,
+        "type": ".exe",
+        "x": 420,
+        "y": 420,
+        "category": "Games",
+        "description": "Browse and launch Nintendo 64 ROMs from the bundled library."
+    },
+    {
+        "name": "PlayStation 1",
+        "pic": "PlayStation 1",
+        "folderId": "Desktop",
+        "size": 128000,
+        "type": ".exe",
+        "x": 520,
+        "y": 420,
+        "category": "Games",
+        "description": "Launch PlayStation 1 titles through proxy-backed ROM manifests and a Worker-backed BIOS path."
+    },
+    {
+        "name": "Game Boy Advance",
+        "pic": "Game Boy Advance",
+        "folderId": "Desktop",
+        "size": 64000,
+        "type": ".exe",
+        "x": 620,
+        "y": 420,
+        "category": "Games",
+        "description": "Browse and launch Game Boy Advance ROMs from the bundled library."
+    },
+    {
+        "name": "NES Emulator",
+        "pic": "NES Emulator",
+        "folderId": "Desktop",
+        "size": 48000,
+        "type": ".exe",
+        "x": 720,
+        "y": 420,
+        "category": "Games",
+        "description": "Browse and launch Nintendo Entertainment System ROMs.",
+        "store": true
+    },
+    {
+        "name": "Space Cadet Pinball",
+        "pic": "Space Cadet Pinball",
+        "folderId": "Desktop",
+        "size": 22000,
+        "type": ".exe",
+        "x": 920,
+        "y": 420,
+        "category": "Games",
+        "description": "Play the classic Full Tilt Space Cadet pinball table."
+    },
+    {
+        "name": "Quake III Arena",
+        "pic": "Quake III Arena",
+        "folderId": "Desktop",
+        "size": 180000,
+        "type": ".exe",
+        "x": 1020,
+        "y": 420,
+        "category": "Games",
+        "description": "Launch Quake III Arena in the retro game shell."
+    },
+    {
+        "name": "Quake",
+        "pic": "Quake",
+        "folderId": "Desktop",
+        "size": 96000,
+        "type": ".exe",
+        "x": 1120,
+        "y": 420,
+        "category": "Games",
+        "description": "Launch the original Quake inside the portfolio desktop."
+    },
+    {
+        "name": "Chrome Dino",
+        "pic": "Chrome Dino",
+        "folderId": "Desktop",
+        "size": 12000,
+        "type": ".exe",
+        "x": 1220,
+        "y": 420,
+        "category": "Games",
+        "description": "Play the offline Chrome Dino runner clone."
+    },
+    {
+        "name": "DX-Ball",
+        "pic": "DX-Ball",
+        "folderId": "Desktop",
+        "size": 20000,
+        "type": ".exe",
+        "x": 1320,
+        "y": 420,
+        "category": "Games",
+        "description": "Play the arcade brick breaker DX-Ball."
+    },
+    {
+        "name": "SkiFree",
+        "pic": "SkiFree",
+        "folderId": "Desktop",
+        "size": 28000,
+        "type": ".exe",
+        "x": 1420,
+        "y": 420,
+        "category": "Games",
+        "description": "Launch the classic SkiFree slope run."
+    },
+    {
+        "name": "Nintendo 3DS",
+        "pic": "Nintendo 3DS",
+        "folderId": "Desktop",
+        "size": 196000,
+        "type": ".exe",
+        "x": 820,
+        "y": 420,
+        "category": "Games",
+        "description": "Browse Nintendo 3DS proxy-backed ROM entries staged for a future supported web runtime."
+    },
+    {
+        "name": "Commander Keen 4",
+        "pic": "Commander Keen 4",
+        "folderId": "Desktop",
+        "size": 36000,
+        "type": ".exe",
+        "x": 20,
+        "y": 520,
+        "category": "Games",
+        "description": "Launch Commander Keen 4 through the stable JS-DOS compatibility page."
+    },
+    {
+        "name": "Hollow Knight",
+        "pic": "Hollow Knight",
+        "folderId": "Desktop",
+        "size": 120000,
+        "type": ".exe",
+        "x": 120,
+        "y": 520,
+        "category": "Games",
+        "description": "Explore the haunting world of Hallownest in this Unity WebGL port."
+    },
+    {
+        "name": "ULTRAKILL",
+        "pic": "ULTRAKILL",
+        "folderId": "Desktop",
+        "size": 96000,
+        "type": ".exe",
+        "x": 220,
+        "y": 520,
+        "category": "Games",
+        "description": "Experience fast-paced first-person action in this stylish shooter."
+    },
+    {
+        "name": "Snake",
+        "pic": "Snake",
+        "folderId": "Desktop",
+        "size": 64,
+        "type": ".exe",
+        "x": 320,
+        "y": 520,
+        "category": "Games",
+        "description": "Classic retro green pixel Snake arcade game."
+    },
+    {
+        "name": "Retro Chess",
+        "pic": "Retro Chess",
+        "folderId": "Desktop",
+        "size": 128,
+        "type": ".exe",
+        "x": 420,
+        "y": 520,
+        "category": "Games",
+        "description": "Play pixel chess against the MR_DOOM AI opponent."
+    },
+    {
+        "name": "Retro Solitaire",
+        "pic": "Retro Solitaire",
+        "folderId": "Desktop",
+        "size": 110,
+        "type": ".exe",
+        "x": 520,
+        "y": 520,
+        "category": "Games",
+        "description": "Classic Klondike Solitaire with Draw 1/3, unlimited Undo, and bouncing cards."
+    }
+]

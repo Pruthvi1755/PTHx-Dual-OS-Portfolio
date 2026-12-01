@@ -1,0 +1,95 @@
+.vscode_window {
+    position: absolute;
+    width: 850px;
+    height: 550px;
+    display: flex;
+    flex-direction: column;
+    background-color: #1e1e1e;
+    color: #cccccc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    border: 1px solid #3c3c3c;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.vscode_drag_bar {
+    display: flex;
+    position: relative;
+    height: 24px;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+}
+
+.folder_barname {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 5px;
+}
+
+.folder_barname span {
+    font-size: 15px;
+    color: white;
+}
+
+.folder_barbtn {
+    margin-right: 4px;
+}
+
+
+.folder_barbtn div p {
+    margin: 0;
+    padding: 0;
+}
+
+.folder_barbtn .x {
+    font-size: 16px;
+    font-weight: bold;
+    color: black;
+    line-height: normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.vscode_menu_bar {
+    display: flex;
+    background-color: #c0c0c0;
+    padding: 2px 5px;
+    gap: 12px;
+    border-bottom: 1px solid #808080;
+    box-shadow: inset 1px 1px #dfdfdf;
+    font-size: 13px;
+    color: black;
+    cursor: default;
+}
+
+.vscode_menu_bar span {
+    padding: 2px 4px;
+}
+
+.vscode_menu_bar span:hover {
+    background-color: #000080;
+    color: white;
+}
+
+.vscode_main_content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+.vscode_iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: #1e1e1e;
+}

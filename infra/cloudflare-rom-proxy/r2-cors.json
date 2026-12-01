@@ -1,0 +1,25 @@
+[
+  {
+    "AllowedOrigins": [
+      "*"
+    ],
+    "AllowedMethods": [
+      "GET",
+      "HEAD"
+    ],
+    "AllowedHeaders": [
+      "Range",
+      "If-None-Match",
+      "If-Modified-Since",
+      "Content-Type"
+    ],
+    "ExposeHeaders": [
+      "Content-Length",
+      "Content-Range",
+      "Accept-Ranges",
+      "ETag",
+      "Content-Type"
+    ],
+    "MaxAgeSeconds": 86400
+  }
+]

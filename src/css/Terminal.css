@@ -1,0 +1,305 @@
+.folder_folder_terminal {
+    display: none;
+    position: absolute;
+    flex-direction: column;
+    background-color: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: 2px 2px 0px 0px #000000;
+    z-index: 100;
+    width: 680px;
+    height: 480px;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+}
+
+.folder_dragbar_terminal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 25px;
+    padding-left: 5px;
+    padding-right: 2px;
+    border-bottom: 1px solid #808080;
+    flex-shrink: 0;
+}
+
+.folder_barname_terminal {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: white;
+    font-weight: bold;
+    font-family: 'win95', 'MS Sans Serif', sans-serif;
+    font-size: 13px;
+}
+
+.terminal_barbtn {
+    margin-right: 2px;
+}
+
+.terminal_quickbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    background: #c0c0c0;
+    padding: 4px 6px;
+    border-top: 1px solid #ffffff;
+    border-bottom: 1px solid #6b6b6b;
+    flex-shrink: 0;
+}
+
+.terminal_quick_btn {
+    font-family: 'win95', 'MS Sans Serif', sans-serif;
+    font-size: 11px;
+    padding: 2px 7px;
+    background: #c8c8c8;
+    color: #000000;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    cursor: pointer;
+}
+
+.terminal_quick_btn:hover {
+    background: #d8d8d8;
+}
+
+.terminal_quick_btn:active {
+    border-top: 1px solid #404040;
+    border-left: 1px solid #404040;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+}
+
+/* Retro vintage hardware CRT monitor bezel matching classic MS-DOS 6.22 look */
+.terminal_crt_bezel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px 10px;
+    background: linear-gradient(180deg, #cfc8b2 0%, #bfb7a0 100%);
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+.terminal_crt_housing {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #020803;
+    border: 4px solid #1e211e;
+    box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.95),
+        inset 0 0 10px rgba(48, 255, 102, 0.12),
+        0 2px 0 #ebe6d5;
+    overflow: hidden;
+}
+
+/* Top & bottom subtle phosphor CRT scanline shimmer matching reference image */
+.terminal_crt_housing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.22) 0px,
+            rgba(0, 0, 0, 0.22) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        linear-gradient(
+            180deg,
+            rgba(62, 255, 130, 0.14) 0%,
+            rgba(62, 255, 130, 0.04) 7%,
+            transparent 14%,
+            transparent 87%,
+            rgba(62, 255, 130, 0.04) 93%,
+            rgba(62, 255, 130, 0.13) 100%
+        );
+}
+
+.terminal_crt_bezel_footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 6px;
+    font-family: 'win95', 'MS Sans Serif', sans-serif;
+    font-size: 10px;
+    color: #3f3b32;
+    flex-shrink: 0;
+}
+
+.terminal_crt_led_wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.terminal_crt_led {
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border: 1px solid #14532d;
+    box-shadow: 0 0 5px #4ade80;
+}
+
+.terminal_content {
+    position: relative;
+    z-index: 1;
+    flex-grow: 1;
+    padding: 12px 14px;
+    color: #3eff6e;
+    overflow-y: auto;
+    font-family: 'Courier New', Consolas, monospace !important;
+    font-size: 13.5px;
+    line-height: 1.42;
+    text-shadow: 0 0 6px rgba(62, 255, 110, 0.45);
+    user-select: text;
+}
+
+.terminal_content * {
+    font-family: 'Courier New', Consolas, monospace !important;
+}
+
+.terminal_content.theme-classic {
+    color: #d4d4d4;
+    text-shadow: none;
+}
+
+.terminal_content.theme-amber {
+    color: #ffb833;
+    text-shadow: 0 0 6px rgba(255, 184, 51, 0.45);
+}
+
+.terminal_line {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+}
+
+.terminal_output_block {
+    white-space: pre-wrap;
+    word-break: break-word;
+    width: 100%;
+}
+
+.terminal_output_header {
+    font-weight: 700;
+    color: #86efac;
+    text-shadow: 0 0 8px rgba(134, 239, 172, 0.6);
+}
+
+.terminal_content.theme-amber .terminal_output_header {
+    color: #fde68a;
+}
+
+.terminal_content.theme-classic .terminal_output_header {
+    color: #ffffff;
+}
+
+.terminal_link {
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.terminal_input_line {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.terminal_prompt {
+    margin-right: 6px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.terminal_input_shell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.terminal_input {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-family: 'Courier New', Consolas, monospace !important;
+    font-size: 13.5px;
+    font-weight: 600;
+    outline: none;
+    width: 100%;
+    caret-color: transparent;
+    text-shadow: inherit;
+}
+
+.terminal_cursor_measure {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    white-space: pre;
+    font-family: 'Courier New', Consolas, monospace !important;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+}
+
+.terminal_cursor_ghost {
+    color: transparent;
+    text-shadow: none;
+}
+
+@keyframes terminalCursorBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.terminal_block_cursor {
+    display: inline-block;
+    font-weight: 700;
+    line-height: 1;
+    animation: terminalCursorBlink 1s steps(1, end) infinite;
+}
+
+/* Scrollbar inside terminal CRT */
+.terminal_content::-webkit-scrollbar {
+    width: 14px;
+    background: #040a05;
+}
+
+.terminal_content::-webkit-scrollbar-thumb {
+    background: #204b2b;
+    border: 1px solid #3eff6e;
+}
+
+@media (max-width: 720px) {
+    .folder_folder_terminal {
+        width: 95vw;
+        height: 76vh;
+        left: 2.5vw !important;
+        top: 6vh !important;
+    }
+    .terminal_content,
+    .terminal_input,
+    .terminal_cursor_measure {
+        font-size: 12px;
+    }
+}

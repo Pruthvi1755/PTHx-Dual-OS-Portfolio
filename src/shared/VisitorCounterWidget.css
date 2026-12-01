@@ -1,0 +1,381 @@
+/* Visitor counter widget styles:
+ * - macOS: modern retro black/charcoal mechanical split-flap counter with hover elevation
+ * - Windows 95: authentic 1990s pixel-art hit counter strip with white/black pixel frames & bitmap digits
+ */
+
+.visitor-counter-widget,
+.macos-os-root .visitor-counter-widget {
+  position: fixed;
+  right: 22px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #000000 !important;
+  padding: 8px 10px 10px;
+  border-radius: 10px !important;
+  border: 1px solid #161617 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  pointer-events: auto;
+  cursor: grab;
+  font-family: "Barlow Condensed", "DIN Condensed", "Roboto Condensed", "Arial Narrow", sans-serif !important;
+  image-rendering: auto !important;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.macos-os-root .visitor-counter-widget {
+  top: 58px;
+  right: 22px;
+  z-index: 2;
+}
+
+/* Smooth macOS hover float + lift feedback */
+.macos-os-root .visitor-counter-widget:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: #2c2c30 !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.62);
+}
+
+/* =========================================================================
+ * Windows 95 90s Pixel Hit-Counter Variant
+ * ========================================================================= */
+.win95-os-root .visitor-counter-widget--win95 {
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  background-color: #1e2324 !important;
+  border-radius: 0 !important;
+  border: 2px solid #000000 !important;
+  padding: 5px 6px 6px;
+  box-shadow: inset 1px 1px 0 #3f4849, 3px 3px 0 rgba(0, 0, 0, 0.65);
+  font-family: "win95", monospace !important;
+  image-rendering: pixelated !important;
+  transition: none;
+}
+
+.win95-os-root .visitor-counter-widget--win95 .visitor-counter-label {
+  font-family: "win95", monospace !important;
+  color: #e4e4e7;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  margin: 0 0 4px 0 !important;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.win95-os-root .win95-pixel-counter-strip {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 0 !important;
+}
+
+.win95-os-root .win95-pixel-digit {
+  width: 28px;
+  height: 36px;
+  background-color: #252c2d !important;
+  border: 2px solid #000000 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0 !important;
+}
+
+.win95-os-root .win95-pixel-digit-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.win95-os-root .win95-pixel-digit-inner--tick {
+  animation: win95-pixel-tick 190ms steps(4, end);
+}
+
+.win95-os-root .win95-pixel-glyph {
+  width: 20px;
+  height: 25px;
+  display: block;
+  image-rendering: pixelated !important;
+}
+
+@keyframes win95-pixel-tick {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Active drag state across both OSes */
+.visitor-counter-widget.visitor-counter-widget--dragging,
+.win95-os-root .visitor-counter-widget.visitor-counter-widget--dragging,
+.macos-os-root .visitor-counter-widget.visitor-counter-widget--dragging {
+  cursor: grabbing;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.68);
+}
+
+.macos-os-root .visitor-counter-widget.visitor-counter-widget--dragging {
+  transition: box-shadow 140ms ease, border-color 140ms ease;
+  transform: scale(1.04);
+  z-index: 6;
+}
+
+.win95-os-root .visitor-counter-widget.visitor-counter-widget--dragging {
+  z-index: 2;
+  box-shadow: inset 1px 1px 0 #3f4849, 5px 5px 0 rgba(0, 0, 0, 0.75);
+}
+
+/* =========================================================================
+ * macOS Retro Mechanical Split-Flap Variant
+ * ========================================================================= */
+.macos-os-root .visitor-counter-widget *,
+.macos-os-root .visitor-counter-widget {
+  box-sizing: border-box;
+  font-family: "Barlow Condensed", "DIN Condensed", "Roboto Condensed", "Arial Narrow", sans-serif !important;
+  image-rendering: auto !important;
+}
+
+.macos-os-root .visitor-counter-label {
+  display: block;
+  margin: 0 0 6px 0 !important;
+  padding: 0 !important;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.macos-os-root .visitor-counter-digits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.macos-os-root .split-flap-digit {
+  position: relative;
+  width: 34px;
+  height: 48px;
+  background-color: #111112 !important;
+  border-radius: 6px !important;
+  border: 1px solid #1b1b1d !important;
+  overflow: hidden;
+  perspective: 260px;
+  flex-shrink: 0;
+}
+
+.split-flap-digit-char {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 48px;
+  color: #ededee;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.split-flap-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background-color: #111112 !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.split-flap-half--top {
+  top: 0;
+}
+
+.split-flap-half--top .split-flap-digit-char {
+  transform: translateY(0);
+}
+
+.split-flap-half--bottom {
+  bottom: 0;
+}
+
+.split-flap-half--bottom .split-flap-digit-char {
+  transform: translateY(-50%);
+}
+
+.split-flap-leaf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background-color: #111112 !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  z-index: 2;
+}
+
+.split-flap-leaf--top {
+  top: 0;
+  transform-origin: center bottom;
+  animation: split-flap-top-fold 210ms cubic-bezier(0.55, 0.06, 0.78, 0.42) forwards;
+}
+
+.split-flap-leaf--top .split-flap-digit-char {
+  transform: translateY(0);
+}
+
+.split-flap-leaf--bottom {
+  bottom: 0;
+  transform-origin: center top;
+  transform: rotateX(90deg);
+  animation: split-flap-bottom-unfold 220ms 205ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.split-flap-leaf--bottom .split-flap-digit-char {
+  transform: translateY(-50%);
+}
+
+.macos-os-root .split-flap-hinge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  background-color: #000000 !important;
+  z-index: 4;
+  pointer-events: none;
+}
+
+@keyframes split-flap-top-fold {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes split-flap-bottom-unfold {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visitor-counter-widget,
+  .win95-os-root .visitor-counter-widget,
+  .macos-os-root .visitor-counter-widget {
+    transition: none !important;
+  }
+
+  .split-flap-leaf--top,
+  .split-flap-leaf--bottom,
+  .win95-os-root .win95-pixel-digit-inner--tick {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .macos-os-root .visitor-counter-widget {
+    padding: 7px 9px 8px;
+    border-radius: 9px !important;
+  }
+
+  .macos-os-root .split-flap-digit {
+    width: 30px;
+    height: 42px;
+  }
+
+  .split-flap-digit-char {
+    height: 42px;
+    font-size: 33px;
+    line-height: 42px;
+  }
+
+  .win95-os-root .win95-pixel-digit {
+    width: 25px;
+    height: 32px;
+  }
+
+  .win95-os-root .win95-pixel-glyph {
+    width: 18px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .win95-os-root .visitor-counter-widget--win95 {
+    top: auto;
+    bottom: 44px;
+    right: 10px;
+    padding: 4px 5px 5px;
+  }
+
+  .win95-os-root .visitor-counter-widget--win95 .visitor-counter-label {
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+    margin-bottom: 3px !important;
+  }
+
+  .win95-os-root .win95-pixel-digit {
+    width: 22px;
+    height: 28px;
+  }
+
+  .win95-os-root .win95-pixel-glyph {
+    width: 16px;
+    height: 20px;
+  }
+
+  .macos-os-root .visitor-counter-widget {
+    top: 50px;
+    right: 10px;
+    padding: 6px 8px 7px;
+    border-radius: 8px !important;
+  }
+
+  .macos-os-root .visitor-counter-label {
+    font-size: 8.5px;
+    margin-bottom: 4px !important;
+    letter-spacing: 0.14em;
+  }
+
+  .macos-os-root .visitor-counter-digits {
+    gap: 3px;
+  }
+
+  .macos-os-root .split-flap-digit {
+    width: 24px;
+    height: 34px;
+    border-radius: 5px !important;
+  }
+
+  .split-flap-digit-char {
+    height: 34px;
+    font-size: 27px;
+    line-height: 34px;
+  }
+}
