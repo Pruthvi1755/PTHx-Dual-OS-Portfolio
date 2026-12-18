@@ -54,7 +54,8 @@ function getScannableResumeQrUrl() {
       return `${origin}/resume.pdf`;
     }
   }
-  return "https://github.com/Pruthvi1755/pruthvi-portfolio/blob/main/src/assets/resume.pdf";
+  const baseUrl = (PROFILE.livePortfolioUrl || "https://pruthvi-portfolio-kappa.vercel.app").replace(/\/+$/, "");
+  return `${baseUrl}/resume.pdf`;
 }
 
 function ScannableResumeQR({ url, onClick }) {

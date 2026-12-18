@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { usePruthviOSStore } from "./pruthvios/osStore";
 import { BootSequence } from "./pruthvios/BootSequence";
 import { BootManager } from "./pruthvios/BootManager";
@@ -9,6 +9,23 @@ import {
 
 const Win95Desktop = lazy(() => import("./App"));
 const MacOSDesktop = lazy(() => import("./macos/App"));
+const MobilePortfolioWebsite = lazy(() =>
+  import("./shared/MobilePortfolioWebsite").then((m) => ({
+    default: m.MobilePortfolioWebsite,
+  })),
+);
+
+const MOBILE_PHONE_UA_REGEX =
+  /Android.*Mobile|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i;
+
+function detectMobilePhone() {
+  if (typeof window === "undefined") return false;
+  const narrowViewport = window.matchMedia("(max-width: 767px)").matches;
+  const phoneUa =
+    MOBILE_PHONE_UA_REGEX.test(window.navigator?.userAgent || "") &&
+    window.innerWidth < 1024;
+  return narrowViewport || phoneUa;
+}
 
 function DesktopChunkFallback({ os }) {
   return (
@@ -16,19 +33,22 @@ function DesktopChunkFallback({ os }) {
       style={{
         position: "fixed",
         inset: 0,
-        background: os === "macos" ? "#09090b" : "#008080",
+        background:
+          os === "web" ? "#0e633f" : os === "macos" ? "#09090b" : "#008080",
         color: "#ffffff",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         fontFamily:
-          os === "macos"
+          os === "macos" || os === "web"
             ? "-apple-system, BlinkMacSystemFont, sans-serif"
             : '"MS Sans Serif", sans-serif',
         fontSize: "14px",
       }}
     >
-      Loading {os === "macos" ? "Apple macOS" : "Microsoft Windows 95"}...
+      {os === "web"
+        ? "Loading Portfolio..."
+        : `Loading ${os === "macos" ? "Apple macOS" : "Microsoft Windows 95"}...`}
     </div>
   );
 }
@@ -93,6 +113,19 @@ export default function PruthviOSRoot() {
   const logOut = usePruthviOSStore((s) => s.logOut);
   const shutDownComputer = usePruthviOSStore((s) => s.shutDownComputer);
   const syncFromPopState = usePruthviOSStore((s) => s.syncFromPopState);
+  const [isMobile, setIsMobile] = useState(detectMobilePhone);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const updateMobile = () => setIsMobile(detectMobilePhone());
+    updateMobile();
+    media.addEventListener("change", updateMobile);
+    window.addEventListener("resize", updateMobile);
+    return () => {
+      media.removeEventListener("change", updateMobile);
+      window.removeEventListener("resize", updateMobile);
+    };
+  }, []);
 
   useEffect(() => {
     const onPopState = () => syncFromPopState();
@@ -102,6 +135,16 @@ export default function PruthviOSRoot() {
 
   useEffect(() => {
     const root = document.documentElement;
+    if (isMobile) {
+      updateBrowserFavicon("macos");
+      root.dataset.os = "web";
+      root.classList.remove("dark");
+      delete root.dataset.theme;
+      document.body.style.background = "";
+      document.title = "Pruthvi T S | Software Developer Portfolio";
+      return;
+    }
+
     const displayOS =
       phase === "desktop"
         ? activeOS
@@ -125,10 +168,11 @@ export default function PruthviOSRoot() {
       delete root.dataset.theme;
       document.title = "PTHx | Dual-OS Portfolio";
     }
-  }, [phase, activeOS, targetOS, selectedLoginOS]);
+  }, [isMobile, phase, activeOS, targetOS, selectedLoginOS]);
 
   // Preload the target OS desktop bundle quietly during boot screen
   useEffect(() => {
+    if (isMobile) return;
     if (phase === "booting" || phase === "boot-manager") {
       if (targetOS === "macos") {
         import("./macos/App");
@@ -136,7 +180,15 @@ export default function PruthviOSRoot() {
         import("./App");
       }
     }
-  }, [phase, targetOS]);
+  }, [isMobile, phase, targetOS]);
+
+  if (isMobile) {
+    return (
+      <Suspense fallback={<DesktopChunkFallback os="web" />}>
+        <MobilePortfolioWebsite />
+      </Suspense>
+    );
+  }
 
   if (phase === "boot-manager") {
     return <BootManager />;
