@@ -117,7 +117,7 @@ export function BootManager() {
               className="pruthvios-bootmgr-btn"
               onClick={logOut}
             >
-              Esc = Login
+              Esc = macOS
             </button>
             <button
               type="button"

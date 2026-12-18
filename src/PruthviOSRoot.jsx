@@ -1,6 +1,5 @@
 import React, { Suspense, lazy, useEffect } from "react";
 import { usePruthviOSStore } from "./pruthvios/osStore";
-import { PruthviOSLogin } from "./pruthvios/PruthviOSLogin";
 import { BootSequence } from "./pruthvios/BootSequence";
 import { BootManager } from "./pruthvios/BootManager";
 import {
@@ -139,10 +138,6 @@ export default function PruthviOSRoot() {
     }
   }, [phase, targetOS]);
 
-  if (phase === "login") {
-    return <PruthviOSLogin />;
-  }
-
   if (phase === "boot-manager") {
     return <BootManager />;
   }
@@ -159,7 +154,7 @@ export default function PruthviOSRoot() {
     return <PoweredOffScreen />;
   }
 
-  if (activeOS === "macos") {
+  if (phase === "login" || activeOS === "macos") {
     return (
       <Suspense fallback={<DesktopChunkFallback os="macos" />}>
         <MacOSDesktop

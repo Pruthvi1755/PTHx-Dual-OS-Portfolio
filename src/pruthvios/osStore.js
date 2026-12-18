@@ -26,16 +26,6 @@ function parseOsFromPath(pathname) {
   return null;
 }
 
-function readStoredLastOS() {
-  try {
-    const saved = localStorage.getItem(LAST_OS_KEY);
-    if (saved === "win95" || saved === "macos") return saved;
-  } catch {
-    // ignore
-  }
-  return "win95";
-}
-
 function readStoredSoundEnabled() {
   try {
     const saved = localStorage.getItem(SOUND_KEY);
@@ -54,10 +44,10 @@ function readReducedMotion() {
 function getInitialBootState() {
   if (typeof window === "undefined") {
     return {
-      phase: "login",
-      activeOS: "win95",
-      targetOS: "win95",
-      selectedLoginOS: "win95",
+      phase: "desktop",
+      activeOS: "macos",
+      targetOS: "macos",
+      selectedLoginOS: "macos",
     };
   }
 
@@ -92,12 +82,13 @@ function getInitialBootState() {
     };
   }
 
-  const lastOS = readStoredLastOS();
+  // Default entry (/) always opens Apple macOS directly without the dual-boot logon screen
+  persistSession("macos", true);
   return {
-    phase: "login",
-    activeOS: lastOS,
-    targetOS: lastOS,
-    selectedLoginOS: lastOS,
+    phase: "desktop",
+    activeOS: "macos",
+    targetOS: "macos",
+    selectedLoginOS: "macos",
   };
 }
 
@@ -281,15 +272,16 @@ export const usePruthviOSStore = create((set, get) => ({
   logOut: () => {
     const current = get().activeOS;
     playShutdownSound(current, get().soundEnabled);
-    persistSession(current, false);
-    if (typeof window !== "undefined" && window.location.pathname !== "/") {
-      window.history.pushState({ phase: "login" }, "", "/");
-    }
-    set({
-      phase: "login",
-      selectedLoginOS: current,
+    persistSession("macos", true);
+    pushOsUrl("macos", "desktop");
+    set((state) => ({
+      phase: "desktop",
+      activeOS: "macos",
+      targetOS: "macos",
+      selectedLoginOS: "macos",
       pendingQuickAction: null,
-    });
+      sessionEpoch: state.sessionEpoch + 1,
+    }));
   },
 
   shutDownComputer: () => {
@@ -310,25 +302,29 @@ export const usePruthviOSStore = create((set, get) => ({
   },
 
   powerOnComputer: () => {
-    set({
-      phase: "login",
-      selectedLoginOS: readStoredLastOS(),
-    });
+    persistSession("macos", true);
+    pushOsUrl("macos", "desktop");
+    set((state) => ({
+      phase: "desktop",
+      activeOS: "macos",
+      targetOS: "macos",
+      selectedLoginOS: "macos",
+      sessionEpoch: state.sessionEpoch + 1,
+    }));
   },
 
   syncFromPopState: () => {
     if (typeof window === "undefined") return;
     const routeOS = parseOsFromPath(window.location.pathname);
     if (!routeOS) {
-      try {
-        sessionStorage.removeItem(SESSION_ACTIVE_KEY);
-      } catch {
-        // ignore
-      }
-      set({
-        phase: "login",
-        selectedLoginOS: readStoredLastOS(),
-      });
+      persistSession("macos", true);
+      set((state) => ({
+        phase: "desktop",
+        activeOS: "macos",
+        targetOS: "macos",
+        selectedLoginOS: "macos",
+        sessionEpoch: state.sessionEpoch + 1,
+      }));
       return;
     }
     if (routeOS !== get().activeOS || get().phase !== "desktop") {

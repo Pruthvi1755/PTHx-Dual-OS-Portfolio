@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import QRCode from "qrcode";
 import cuttingMatImg from "../assets/portfolio-v2/cutting-mat.jpg";
 import idCardEditedImg from "../assets/portfolio-v2/id-card-edited.png";
-import personalPhotoImg from "../macos/assets/personal_1.jpg";
+import { GitHubMiniWidget } from "./GitHubMiniWidget";
 import { PROFILE, SHARED_PROJECTS } from "./portfolioData";
 import { trackResumeDownload } from "./visitorTracker";
 import "./TactilePortfolioView.css";
@@ -221,63 +221,13 @@ export function TactilePortfolioView({
           </div>
         </section>
 
-        {/* MIDDLE ROW: Phone Profile Card + Image 4 Main Tech Stack Badges */}
+        {/* MIDDLE ROW: GitHub Mini Widget + Image 4 Main Tech Stack Badges */}
         <section
           className="pv2-mid-grid"
           data-section="skills"
           ref={sectionRefs.skills || null}
         >
-          <div className="pv2-phone">
-            <div className="pv2-phone-screen">
-              <div className="pv2-phone-notch" />
-              <div className="pv2-phone-header">
-                <img
-                  src={personalPhotoImg}
-                  alt={PROFILE.name}
-                  className="pv2-phone-avatar"
-                />
-                <div>
-                  <div className="pv2-phone-handle">@{PROFILE.githubUsername}</div>
-                  <div className="pv2-phone-sub">Bengaluru · 2026 B.E. CSE</div>
-                </div>
-              </div>
-              <div style={{ fontSize: "11px", color: "#d1d5db", lineHeight: 1.45 }}>
-                Python Backend & SDE builder · FastAPI, PostgreSQL, SQLAlchemy, Pytest, React.
-              </div>
-              <div className="pv2-phone-metrics">
-                <div className="pv2-phone-metric">
-                  <strong>5+</strong>
-                  <span>SDE Apps</span>
-                </div>
-                <div className="pv2-phone-metric">
-                  <strong>64+</strong>
-                  <span>Pytest Tests</span>
-                </div>
-                <div className="pv2-phone-metric">
-                  <strong>SDE-1</strong>
-                  <span>Open Now</span>
-                </div>
-              </div>
-              <div className="pv2-phone-actions">
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pv2-phone-link"
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pv2-phone-link secondary"
-                >
-                  LinkedIn ↗
-                </a>
-              </div>
-            </div>
-          </div>
+          <GitHubMiniWidget />
 
           <div className="pv2-stack-stage">
             <div className="pv2-torn-banner">THE TECH STACK</div>
