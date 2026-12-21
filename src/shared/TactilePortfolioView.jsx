@@ -51,11 +51,10 @@ function getScannableResumeQrUrl() {
   if (typeof window !== "undefined") {
     const { hostname, origin } = window.location;
     if (hostname && hostname !== "localhost" && hostname !== "127.0.0.1") {
-      return `${origin}/resume.pdf`;
+      return `${origin}/resume`;
     }
   }
-  const baseUrl = (PROFILE.livePortfolioUrl || "https://pruthvi-portfolio-kappa.vercel.app").replace(/\/+$/, "");
-  return `${baseUrl}/resume.pdf`;
+  return "https://pt-hx-dual-os-portfolio.vercel.app/resume";
 }
 
 function ScannableResumeQR({ url, onClick }) {
@@ -119,7 +118,8 @@ export function TactilePortfolioView({
       onOpenResume(e);
       return;
     }
-    window.open("/resume.pdf", "_blank", "noopener,noreferrer");
+    window.history.pushState({}, "", "/resume");
+    window.dispatchEvent(new PopStateEvent("popstate"));
   };
 
   return (

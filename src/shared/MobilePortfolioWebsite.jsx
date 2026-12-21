@@ -8,7 +8,7 @@ import "./MobilePortfolioWebsite.css";
  * Normal scrollable portfolio website rendered directly on mobile phones
  * without macOS or Windows 95 desktop chrome.
  */
-export function MobilePortfolioWebsite() {
+export function MobilePortfolioWebsite({ onOpenResume } = {}) {
   useVisitorCounter();
 
   const overviewRef = useRef(null);
@@ -22,7 +22,12 @@ export function MobilePortfolioWebsite() {
 
   const handleOpenResume = () => {
     trackResumeDownload();
-    window.open("/resume.pdf", "_blank", "noopener,noreferrer");
+    if (typeof onOpenResume === "function") {
+      onOpenResume();
+      return;
+    }
+    window.history.pushState({}, "", "/resume");
+    window.dispatchEvent(new PopStateEvent("popstate"));
   };
 
   return (

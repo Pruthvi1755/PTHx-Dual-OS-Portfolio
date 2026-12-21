@@ -14,6 +14,15 @@ const MobilePortfolioWebsite = lazy(() =>
     default: m.MobilePortfolioWebsite,
   })),
 );
+const ResumeWebPage = lazy(() =>
+  import("./shared/ResumeWebPage").then((m) => ({
+    default: m.ResumeWebPage,
+  })),
+);
+
+function isResumePath(pathname) {
+  return (pathname || "/").toLowerCase().replace(/\/+$/, "") === "/resume";
+}
 
 const MOBILE_PHONE_UA_REGEX =
   /Android.*Mobile|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i;
@@ -114,6 +123,21 @@ export default function PruthviOSRoot() {
   const shutDownComputer = usePruthviOSStore((s) => s.shutDownComputer);
   const syncFromPopState = usePruthviOSStore((s) => s.syncFromPopState);
   const [isMobile, setIsMobile] = useState(detectMobilePhone);
+  const [pathname, setPathname] = useState(() =>
+    typeof window !== "undefined" ? window.location.pathname : "/",
+  );
+
+  const isResumeRoute = isResumePath(pathname);
+
+  const navigateToPath = (nextPath) => {
+    if (typeof window === "undefined") return;
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, "", nextPath);
+    }
+    setIsMobile(detectMobilePhone());
+    setPathname(nextPath);
+    window.scrollTo(0, 0);
+  };
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 767px)");
@@ -128,13 +152,27 @@ export default function PruthviOSRoot() {
   }, []);
 
   useEffect(() => {
-    const onPopState = () => syncFromPopState();
+    const onPopState = () => {
+      setIsMobile(detectMobilePhone());
+      setPathname(window.location.pathname);
+      syncFromPopState();
+    };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, [syncFromPopState]);
 
   useEffect(() => {
     const root = document.documentElement;
+    if (isResumeRoute) {
+      updateBrowserFavicon("macos");
+      root.dataset.os = "resume";
+      root.classList.remove("dark");
+      delete root.dataset.theme;
+      document.body.style.background = "";
+      document.title = "Pruthvi T S | Resume";
+      return;
+    }
+
     if (isMobile) {
       updateBrowserFavicon("macos");
       root.dataset.os = "web";
@@ -168,11 +206,11 @@ export default function PruthviOSRoot() {
       delete root.dataset.theme;
       document.title = "PTHx | Dual-OS Portfolio";
     }
-  }, [isMobile, phase, activeOS, targetOS, selectedLoginOS]);
+  }, [isResumeRoute, isMobile, phase, activeOS, targetOS, selectedLoginOS]);
 
   // Preload the target OS desktop bundle quietly during boot screen
   useEffect(() => {
-    if (isMobile) return;
+    if (isResumeRoute || isMobile) return;
     if (phase === "booting" || phase === "boot-manager") {
       if (targetOS === "macos") {
         import("./macos/App");
@@ -180,12 +218,20 @@ export default function PruthviOSRoot() {
         import("./App");
       }
     }
-  }, [isMobile, phase, targetOS]);
+  }, [isResumeRoute, isMobile, phase, targetOS]);
+
+  if (isResumeRoute) {
+    return (
+      <Suspense fallback={<DesktopChunkFallback os="web" />}>
+        <ResumeWebPage onBack={() => navigateToPath("/")} />
+      </Suspense>
+    );
+  }
 
   if (isMobile) {
     return (
       <Suspense fallback={<DesktopChunkFallback os="web" />}>
-        <MobilePortfolioWebsite />
+        <MobilePortfolioWebsite onOpenResume={() => navigateToPath("/resume")} />
       </Suspense>
     );
   }
